@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#a78bfa">
+<title>Aurora AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f7f4ff;
+ color:#30234b;
+}
+header{
+ padding:25px 20px;
+ background:linear-gradient(135deg,#b69aff,#86c8ff);
+ color:white;
+ border-radius:0 0 28px 28px;
+}
+header h1{margin:0;font-size:27px}
+header p{margin-bottom:0}
+main{padding:20px}
+.card{
+ background:white;
+ padding:18px;
+ border-radius:20px;
+ margin-bottom:15px;
+ box-shadow:0 4px 15px #b9a5e522;
+}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.feature{
+ border:0;
+ background:#eee8ff;
+ padding:20px 8px;
+ border-radius:17px;
+ font-size:15px;
+ color:#6043a5;
+}
+.feature:active{background:#d9caff}
+button{cursor:pointer}
+#chat{
+ height:310px;
+ overflow-y:auto;
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+ padding:10px 0;
+}
+.msg{
+ padding:11px 14px;
+ border-radius:15px;
+ max-width:85%;
+ background:#eee8ff;
+ align-self:flex-start;
+ white-space:pre-wrap;
+}
+.me{
+ background:#a78bfa;
+ color:white;
+ align-self:flex-end;
+}
+.input{
+ display:flex;
+ gap:8px;
+}
+input{
+ flex:1;
+ min-width:0;
+ border:1px solid #ddd0ff;
+ border-radius:15px;
+ padding:13px;
+ outline:none;
+}
+.send{
+ border:0;
+ border-radius:15px;
+ background:#9c7bea;
+ color:white;
+ padding:12px 18px;
+}
+.nav{
+ position:fixed;
+ bottom:0;
+ width:100%;
+ background:white;
+ display:flex;
+ justify-content:space-around;
+ padding:15px 4px;
+ box-shadow:0 -3px 15px #0000000d;
+}
+.nav button{
+ border:0;
+ background:none;
+ color:#8067b0;
+ font-size:12px;
+}
+section{padding-bottom:75px}
+.page{display:none}
+.page.active{display:block}
+</style>
+</head>
+<body>
+
+<header>
+<h1>✦ Aurora AI</h1>
+<p>Teman virtualmu, selalu ada untukmu ♡</p>
+</header>
+
+<main>
+<section id="home" class="page active">
+<div class="card">
+<h2>Hai, selamat datang! 💜</h2>
+<p>Ada yang bisa Aurora bantu hari ini?</p>
+</div>
+
+<h3>Fitur Utama</h3>
+<div class="grid">
+<button class="feature" onclick="show('chatpage')">💬<br>AI Chat</button>
+<button class="feature" onclick="show('editpage')">🎨<br>Edit Foto AI</button>
+<button class="feature" onclick="show('voicepage')">🎙️<br>Voice Note</button>
+<button class="feature" onclick="show('profile')">⚙️<br>Pengaturan</button>
+</div>
+
+<div class="card" style="margin-top:18px">
+<h3>✨ Aurora Assistant</h3>
+<p>Siap menemani aktivitas dan membantu pekerjaanmu.</p>
+<button class="send" onclick="show('chatpage')">Mulai Chat</button>
+</div>
+</section>
+
+<section id="chatpage" class="page">
+<div class="card">
+<h2>💜 Aurora Chat</h2>
+<p>Asisten AI kamu</p>
+<div id="chat">
+<div class="msg">Haii! Aku Aurora. Ada yang ingin kamu tanyakan? ♡</div>
+</div>
+<div class="input">
+<input id="message" placeholder="Ketik pesan..." />
+<button class="send" onclick="send()">➤</button>
+</div>
+<p style="font-size:11px;color:#999">
+Mode demo: hubungkan API AI untuk jawaban cerdas.
+</p>
+</div>
+</section>
+
+<section id="editpage" class="page">
+<div class="card">
+<h2>🎨 Edit Foto AI</h2>
+<p>Pilih foto yang ingin kamu edit.</p>
+<input type="file" id="photo" accept="image/*">
+<div id="preview"></div>
+<textarea id="prompt" placeholder="Jelaskan editan yang kamu inginkan..."
+style="width:100%;height:90px;margin-top:15px;padding:12px;border:1px solid #ddd0ff;border-radius:12px"></textarea>
+<button class="send" style="margin-top:12px"
+onclick="alert('Fitur edit AI perlu dihubungkan ke layanan image AI.')">
+Edit Sekarang ✨
+</button>
+</div>
+</section>
+
+<section id="voicepage" class="page">
+<div class="card">
+<h2>🎙️ Voice Note</h2>
+<p>Fitur suara Aurora.</p>
+<button class="send" onclick="voice()">Mulai Bicara</button>
+<p id="voiceStatus">Belum dimulai.</p>
+</div>
+</section>
+
+<section id="profile" class="page">
+<div class="card">
+<h2>⚙️ Pengaturan</h2>
+<p>Aurora AI v1.0.0</p>
+<p>Bahasa: Indonesia</p>
+<p>Tema: Ungu pastel</p>
+<p>Privasi dan keamanan</p>
+</div>
+</section>
+</main>
+
+<nav class="nav">
+<button onclick="show('home')">🏠<br>Beranda</button>
+<button onclick="show('chatpage')">💬<br>Chat</button>
+<button onclick="show('editpage')">🎨<br>Edit</button>
+<button onclick="show('voicepage')">🎙️<br>Voice</button>
+<button onclick="show('profile')">⚙️<br>Profil</button>
+</nav>
+
+<script>
+function show(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+
+function send(){
+ const input=document.getElementById('message');
+ const chat=document.getElementById('chat');
+ const value=input.value.trim();
+ if(!value)return;
+
+ const msg=document.createElement('div');
+ msg.className='msg me';
+ msg.textContent=value;
+ chat.appendChild(msg);
+ input.value='';
+ chat.scrollTop=chat.scrollHeight;
+
+ const reply=document.createElement('div');
+ reply.className='msg';
+ reply.textContent='Pesan diterima! Aurora masih dalam mode demo. Hubungkan API AI untuk mendapatkan jawaban.';
+ chat.appendChild(reply);
+ chat.scrollTop=chat.scrollHeight;
+}
+
+document.getElementById('photo').addEventListener('change',e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ const url=URL.createObjectURL(file);
+ document.getElementById('preview').innerHTML='';
+ const img=document.createElement('img');
+ img.src=url;
+ img.style.width='100%';
+ img.style.borderRadius='15px';
+ img.style.marginTop='15px';
+ document.getElementById('preview').appendChild(img);
+});
+
+function voice(){
+ const status=document.getElementById('voiceStatus');
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){
+ status.textContent='Pengenalan suara tidak didukung browser ini.';
+ return;
+ }
+ const recognition=new SpeechRecognition();
+ recognition.lang='id-ID';
+ recognition.onstart=()=>status.textContent='Sedang mendengarkan...';
+ recognition.onresult=e=>status.textContent=e.results[0][0].transcript;
+ recognition.onerror=()=>status.textContent='Mikrofon tidak tersedia.';
+ recognition.start();
+}
+</script>
+</body>
+</html>
